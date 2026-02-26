@@ -1,0 +1,153 @@
+You are a senior full-stack engineer and system architect.
+
+I want you to generate the COMPLETE, WORKING CODEBASE for a hackathon prototype called:
+
+"GIT-HISTORY TIME TRAVELLER – AI-Generated Code Risk Detection System"
+
+GOAL:
+Build a demo-ready web application that analyzes git history to detect AI-generated code risk over time and visualizes it using a heatmap and timeline.
+
+IMPORTANT CONSTRAINTS:
+- This is a hackathon MVP (48-hour build)
+- Focus on clarity, explainability, and demo impact
+- Accuracy is probabilistic, not perfect
+- Pre-analyzed demo data is acceptable
+- Do NOT over-engineer
+
+========================
+FUNCTIONAL REQUIREMENTS
+========================
+
+BACKEND (MANDATORY):
+- Language: Python
+- Framework: FastAPI
+- Git parsing: GitPython
+- Database: SQLite (simple)
+- AI detection:
+  - Heuristic-based AI probability (fast & explainable)
+  - OPTIONAL LLM integration (OpenAI-compatible) for explanation text only
+
+Backend must:
+1. Parse git history (or load precomputed JSON)
+2. Assign AI probability per commit using:
+   a) Language & style heuristics (simplified)
+   b) Commit metadata signals (size, timing, message)
+   c) AI-tool usage signals (keywords in commit messages)
+3. Aggregate AI probability per file
+4. Expose REST APIs:
+   - GET /demo-data (returns precomputed JSON)
+   - GET /files (file-level AI risk)
+   - GET /timeline (AI risk over time)
+5. Return JSON suitable for frontend visualizations
+
+FRONTEND (MANDATORY):
+- Framework: React 18 + Vite
+- Visualization: D3.js
+- Styling: simple CSS (no UI libraries)
+
+Frontend must show ONE SINGLE PAGE containing:
+1. Header with project name + one-liner
+2. Button: "Load Demo Repository"
+3. MAIN VISUAL: File-level AI Risk Heatmap
+   - Treemap layout
+   - Color:
+     Blue = Low AI risk
+     Yellow = Medium AI risk
+     Red = High AI risk
+   - Tooltip on hover:
+     File name
+     AI score
+     Reason why flagged
+4. Timeline chart below heatmap
+   - X-axis: time
+   - Y-axis: average AI risk
+5. Small table:
+   - Top 5 high-risk files
+
+Do NOT include:
+- Authentication
+- User accounts
+- Settings pages
+- Multiple routes
+- Raw commit lists
+- Raw code diffs
+
+========================
+AI DETECTION LOGIC (SIMPLIFIED)
+========================
+
+Implement a heuristic AI probability function such as:
+- Large commit size → higher score
+- Late-night commits → higher score
+- Long, descriptive commit messages → higher score
+- AI keywords in commit message → strong boost
+
+Example logic (you may improve but keep simple):
+- Output float between 0.0 and 1.0
+- Include comments explaining logic
+
+LLM INTEGRATION (OPTIONAL BUT INCLUDED):
+- Use google gemini free-compatible API
+- ONLY for generating:
+  - Short explanation text like:
+    "Flagged due to large AI-style commits and metadata anomalies"
+- LLM must NOT be required for the app to run
+- Include a safe fallback if no API key is present
+
+========================
+PROJECT STRUCTURE (MANDATORY)
+========================
+
+Generate code using this structure:
+
+project-root/
+├── backend/
+│   ├── main.py
+│   ├── git_parser.py
+│   ├── ai_detector.py
+│   ├── aggregator.py
+│   ├── demo_data.json
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── components/
+│   │   │   ├── Heatmap.jsx
+│   │   │   ├── Timeline.jsx
+│   │   │   └── RiskTable.jsx
+│   │   ├── api.js
+│   │   └── index.css
+│   └── package.json
+│
+└── README.md
+
+========================
+DELIVERY FORMAT
+========================
+
+IMPORTANT:
+- Generate ACTUAL CODE, not pseudocode
+- Generate FILE BY FILE
+- Clearly label each file:
+  "### backend/main.py"
+- Ensure the app can run locally with:
+  - uvicorn for backend
+  - npm run dev for frontend
+
+README.md must include:
+- What the project does
+- How to run backend
+- How to run frontend
+- How to demo it in under 2 minutes
+
+========================
+TONE & STYLE
+========================
+
+- Code should be clean, readable, commented
+- Favor simplicity over completeness
+- Assume this will be shown live to hackathon judges
+- Optimize for visual clarity and storytelling
+
+Now generate the COMPLETE CODEBASE.
