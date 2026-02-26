@@ -37,6 +37,32 @@ body {
   z-index: 100;
   backdrop-filter: blur(6px);
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.repo-input-wrap {
+  display: flex;
+  gap: 6px;
+}
+.repo-input-wrap input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  width: 240px;
+}
+.repo-input-wrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.load-btn.small {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
 
 .header-inner {
   max-width: 1200px;
@@ -103,6 +129,25 @@ body {
   padding: 12px 24px;
   text-align: center;
   font-size: 0.9rem;
+}
+
+/* ── Explanation box ───────────────────────────────────────── */
+.explain-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 24px;
+  max-width: 900px;
+  margin: 16px auto;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.explain-box ul {
+  list-style: disc inside;
+  margin-top: 6px;
+}
+.explain-box li {
+  margin: 4px 0;
 }
 
 /* ── Landing state ───────────────────────────────────────── */

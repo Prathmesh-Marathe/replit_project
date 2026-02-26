@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { fetchDemoData } from "./api.js";
+import { fetchDemoData, fetchAnalyze } from "./api.js";
 import Heatmap from "./components/Heatmap.jsx";
 import Timeline from "./components/Timeline.jsx";
 import RiskTable from "./components/RiskTable.jsx";
@@ -8,15 +8,33 @@ export default function App() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [repoPath, setRepoPath] = useState("");
 
   async function handleLoadDemo() {
     setLoading(true);
     setError(null);
+    setRepoPath("");
     try {
       const result = await fetchDemoData();
       setData(result);
     } catch (e) {
       setError("Could not reach the backend. Make sure the API server is running.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleAnalyzeRepo() {
+    if (!repoPath) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await fetchAnalyze(repoPath);
+      setData(result);
+    } catch (e) {
+      setError(
+        "Analysis failed. Make sure the path is a valid git repository on the server."
+      );
     } finally {
       setLoading(false);
     }
@@ -36,22 +54,50 @@ export default function App() {
             <div>
               <h1>Git-History Time Traveller</h1>
               <p className="tagline">
-                AI-Generated Code Risk Detection &amp; Visualization
+                Visualizing AI-generated code risk across git history
               </p>
             </div>
           </div>
-          <button
-            className={`load-btn ${loading ? "loading" : ""}`}
-            onClick={handleLoadDemo}
-            disabled={loading}
-          >
-            {loading ? "Analyzing…" : "Load Demo Repository"}
-          </button>
+          <div className="header-actions">
+            <button
+              className={`load-btn ${loading ? "loading" : ""}`}
+              onClick={handleLoadDemo}
+              disabled={loading}
+            >
+              {loading ? "Analyzing…" : "Load Demo Repository"}
+            </button>
+            <div className="repo-input-wrap">
+              <input
+                type="text"
+                placeholder="/path/to/local/git/repo"
+                value={repoPath}
+                onChange={(e) => setRepoPath(e.target.value)}
+              />
+              <button
+                className="load-btn small"
+                onClick={handleAnalyzeRepo}
+                disabled={loading || !repoPath}
+              >
+                {loading ? "Analyzing…" : "Analyze Repo"}
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
       {/* ── Error ──────────────────────────────────────────────────── */}
       {error && <div className="error-banner">{error}</div>}
+
+      {/* ── Explanation box ────────────────────────────────────────── */}
+      <div className="explain-box">
+        <p><strong>How this works:</strong></p>
+        <ul>
+          <li>Uses commit size, timing, and message patterns</li>
+          <li>Detects AI tool signals (Copilot, GPT, etc.)</li>
+          <li>Aggregates risk over time and per file</li>
+          <li>Probabilistic, not absolute – intended as a guide</li>
+        </ul>
+      </div>
 
       {/* ── Landing state ──────────────────────────────────────────── */}
       {!data && !loading && (

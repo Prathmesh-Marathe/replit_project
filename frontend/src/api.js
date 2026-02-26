@@ -28,3 +28,11 @@ export async function fetchTimeline(repoPath) {
   if (!res.ok) throw new Error(`API error ${res.status}`);
   return res.json();
 }
+
+// helper that calls /analyze and returns both files and timeline
+export async function fetchAnalyze(repoPath) {
+  const url = `${BASE}/analyze?repo_path=${encodeURIComponent(repoPath)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  return res.json();
+}
